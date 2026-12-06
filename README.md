@@ -58,7 +58,11 @@ pytest                         # 34 offline tests
 
 ```python
 import os
-os.environ["CELERY_TASK_ALWAYS_EAGER"] = "true"   # offline; drop in production
+# Offline: run tasks inline with an in-memory broker and result backend.
+# Drop these three lines in production.
+os.environ["CELERY_TASK_ALWAYS_EAGER"] = "true"
+os.environ["CELERY_BROKER_URL"] = "memory://"
+os.environ["CELERY_RESULT_BACKEND"] = "cache+memory://"
 
 from celery_task_queue import workflows
 from celery_task_queue.tasks import add_task, divide_task
